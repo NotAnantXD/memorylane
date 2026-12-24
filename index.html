@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryLane | Your Memory Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <span class="camera">📷</span>
+            <span>MemoryLane</span>
+        </a>
+
+        <button id="addMemoryBtn" class="new-entry-btn" type="button">
+            + New Memory
+        </button>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">YOUR PERSONAL MEMORY JOURNAL</p>
+            <h1>Little moments,<br><em>lasting memories.</em></h1>
+            <p class="intro-text">
+                A little corner of the internet to keep your favourite
+                moments, stories and memories safe.
+            </p>
+            <button id="introAddBtn" class="primary-btn" type="button">
+                Create your first memory ↗
+            </button>
+        </section>
+
+        <section id="formSection" class="form-section" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A MOMENT TO REMEMBER</p>
+                    <h2 id="formTitle">Save a memory</h2>
+                </div>
+                <button id="closeFormBtn" class="close-btn" type="button">✕</button>
+            </div>
+
+            <form id="memoryForm">
+                <label for="title">Memory title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Give this moment a name..."
+                    required
+                >
+
+                <div class="form-row">
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Choose category</option>
+                            <option value="Friends">Friends</option>
+                            <option value="Family">Family</option>
+                            <option value="College">College</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="description">Your story</label>
+                <textarea
+                    id="description"
+                    rows="5"
+                    placeholder="Write about this special moment..."
+                    required
+                ></textarea>
+
+                <label for="tagsInput">Tags</label>
+                <input
+                    type="text"
+                    id="tagsInput"
+                    placeholder="Example: birthday, best friends, summer"
+                >
+                <p class="hint">Separate tags with commas.</p>
+
+                <label for="imageInput">Add photographs</label>
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
+                <p class="hint">Choose images up to 5 MB each.</p>
+
+                <div id="previewContainer" class="preview-container" hidden>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <p id="formMessage" class="form-message"></p>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="secondary-btn">
+                        Cancel
+                    </button>
+                    <button type="submit" class="primary-btn save-btn">
+                        Save this memory ↗
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="memories-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>Collected moments</h2>
+                    <p id="memoryCount" class="hint">0 memories saved</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search memories..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="All">All categories</option>
+                    <option value="Friends">Friends</option>
+                    <option value="Family">Family</option>
+                    <option value="College">College</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="favouriteFilter">
+                    <option value="All">All memories</option>
+                    <option value="Favourites">Favourites only</option>
+                </select>
+
+                <button id="clearFiltersBtn" class="secondary-btn" type="button">
+                    Clear filters
+                </button>
+            </div>
+
+            <div class="calendar">
+                <div class="calendar-heading">
+                    <button id="prevMonthBtn" type="button">←</button>
+                    <h3 id="calendarMonth"></h3>
+                    <button id="nextMonthBtn" type="button">→</button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <p id="dateFilterMessage" class="hint"></p>
+
+                <button id="clearDateBtn" class="text-btn" type="button">
+                    Show all dates
+                </button>
+            </div>
+
+            <div id="memoryContainer" class="memory-grid"></div>
+
+            <div id="emptyState" class="empty-state">
+                <span>✧</span>
+                <h3>No memories found</h3>
+                <p>Your memories will appear here. Start by saving a little moment.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="memoryModal" class="modal" hidden>
+        <div class="modal-content">
+            <button id="modalCloseBtn" class="close-btn" type="button">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with care, for the moments that matter. ♡</p>
+        <p>MemoryLane</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
